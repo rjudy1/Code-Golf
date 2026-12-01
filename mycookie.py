@@ -1,1 +1,1 @@
-cookie = "53616c7465645f5fdddf3faeb0ffae0151d986703ba15bbbee335172a12424b99eea671c06fcd0a3bd4d52dc48a8a9b4341130ddac5b7e74860eab128bc20c4d"  # also should read this from env
+cookie = "53616c7465645f5ffcdef6f0f4e999b1537b047cb66ad947f56eefab3cf99ce6c5a0c843db8448da4e4d0905d10b254b39e9dca26bc1999145b5019cbbfcbcf9"  # also should read this from env
