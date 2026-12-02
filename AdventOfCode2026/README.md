@@ -2,4 +2,5 @@
 
 ### Challenges
 1. most and least common in counter
-2. 
+2. jump to next waypoint of instructed color, greedy reorg
+3. 
