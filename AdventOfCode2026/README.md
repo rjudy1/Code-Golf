@@ -7,4 +7,4 @@
 4. find minimum length repeating pattern in strings with wildcard
 5. find numbers reachable from up to 3 and infinite sequential ops from a set of operations 
 6. square grid from graph adjacencies, find center, orientation, and location of 2026 node from three sources (hate this)
-7. 
+7. find coordinates from relationships between nodes (quite rude that traversing the tree only works on part 1)
