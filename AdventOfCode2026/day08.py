@@ -18,14 +18,12 @@ if stage == 'b':
 i = 1
 total_length = len(seed)
 while total_length < start+length:
-    if len(seed) < math.ceil(math.sqrt((start + length) * 2)) * 2 + 100:  # buffer length
+    if len(seed) < math.ceil(math.sqrt((start + length) * 2)) * 2:  # buffer length
         seed = ''.join([seed, seed[i - 1:2 * i - 1][::-1]])
     total_length += i
     i += 1
 
-i -= 1
-tail = seed[i - 1:2 * i - 1][::-1]
-result = tail[start - (total_length - i) - 1: start - (total_length - i) + length - 1]
+result = seed[2*i-4 : i-3 : -1][start - (total_length - i) - 2: start - (total_length - i) + length - 2]
 
 print(f'result: \n{result}')
 aocd.submit(result, part=stage, day=day, year=2026, session=cookie)
