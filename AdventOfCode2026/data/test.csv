@@ -1,25 +1,106 @@
-###################
-#@#...#@....#@....#
-#.#.#.#.###.#.#####
-#...#.#.#.#.#.#...#
-#.#####.#.#.#.#.#.#
-#....S#...#S#...#S#
-###################
+# Advent of Code 2026 Day 11
+# Author:   Rachael Judy
+# Purpose:  trace instructions forward to result and backwards to possible sources with collapse ranges
 
-#########################
-#@..#.#@....#@..#.#@....#
-#.###.#.#####.#.#.#####.#
-#.....#.#...#.#.#.#.#...#
-#####.#.#.###.###.#.#.###
-#....S#....S#....S#....S#
-#########################
+import aocd
+import math
 
-#########################
-#@..#...#@....#.#@......#
-#.#.#.#.#.#####.#.#.#####
-#.#...#.#.#.....#.#.....#
-#.#######.#.###.#.#####.#
-#...#...#.#...#.#.#...#.#
-#.#.#.###.###.#.#.###.#.#
-#.#....S#.....#S#...#..S#
-#########################
+from mycookie import cookie
+
+day = 11
+stage = 'b'
+
+if stage == 'a':  # dangerous choice, exec everything
+    acc = 2026
+    for instr in aocd.get_data(cookie, day, year=2026).splitlines():
+        if 'if' in instr:
+            exec(instr+'else acc')
+        else:
+            exec(instr)
+    result = acc
+else:
+    def collapse(ranges):  # fold/collapse/merge inclusive ranges
+        ranges.sort()
+        folded = []
+        for l, u in ranges:
+            if folded and l > folded[-1][1] + 1:
+                folded.append((l, u))
+            elif folded:
+                folded[-1] = (folded[-1][0], max(folded[-1][1], u))
+            else:
+                folded.append((l, u))
+        return folded
+
+    q = [(2026, 2026)]
+    for instr in aocd.get_data(cookie, day, year=2026).splitlines()[::-1]:
+        if 'if' in instr:
+            _, _, a, op, b, _, _, comp, c = instr.split(' ')
+            c = int(c)
+            
+            if a == 'acc':
+                pass
+            else:
+                pass
+            
+        else:
+            _, _, a, op, b = instr.split(' ')
+            ifs = ''
+            comp = '~'
+        if a == 'acc':
+            b = int(b)
+
+            # handle operation on ranges
+            # for acc, ranges will just all be incremented by -b
+            mi, ma = -math.inf if comp in '<~' else int(c)+1, math.inf if comp in '>~' else int(c)-1
+            miy, may = int(b)+(-math.inf if comp in '<~' else int(c)+1), int(b)+(math.inf if comp in '>~' else int(c)-1)
+            if 'if' in instr:
+                # cut ranges not meeting the conditions
+                new_q = list()
+                for p, r in q:
+                    # find out if shift pushed past max and min
+                    # the part that would have been in range to get to y
+                    np, nr = max(p-b, mi), min(r-b, ma)
+                    if np <= nr:
+                        new_q.append((max(p-b, mi), min(r-b, ma)))
+
+                    # the part that would not have been in range
+                    if p < mi:
+                        new_q.append((p, min(mi-1, r)))
+                    if r > ma:
+                        new_q.append((max(p, ma+1), r))
+
+                # collapse ranges
+                q = set(collapse(new_q))
+            else:
+                q = {(p - b, r - b) for p, r in q}
+        else:
+            a = int(a)
+
+            mi, ma = -math.inf if comp in '<~' else int(c)+1, math.inf if comp in '>~' else int(c)-1
+
+            if 'if' in instr:
+                # cut ranges not meeting the conditions
+                new_q = list()
+                for p, r in q:
+                    # find out if shift pushed past max and min
+                    # the part that would have been in range to get to y
+                    np, nr = max(a - r, mi), min(a - p, ma)
+                    if np <= nr:
+                        new_q.append((np, nr))
+
+                    # the part that would not have been in range
+                    if p < mi:
+                        new_q.append((p, min(mi - 1, r)))
+                    if r > ma:
+                        new_q.append((max(p, ma + 1), r))
+
+
+                # collapse ranges
+                q = set(collapse(new_q))
+            else:
+                q = {(a - r, a - p) for p, r in q}
+
+    result = sum(r-p+1 for p, r in q)
+
+print(f'result: \n{result}')
+aocd.submit(result, part=stage, day=day, year=2026, session=cookie)

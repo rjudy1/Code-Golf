@@ -49,7 +49,7 @@ for data in range(1, len(array)):  # go over rest, building maps
         start, end = queue.pop(0)
         start1, end1 = start, end
         # more efficient would be to store seed to each new stage instead of just seed groups to avoid propagate but
-        # more annoying an im done with this for now
+        # more annoying and im done with this for now
         for map in maps[:-1]:  # propagate seed groupings through map - not the most efficient but cleaner for tracking
             start1 = get_value(start1, map)
             end1 = get_value(end1, map)
