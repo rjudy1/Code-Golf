@@ -11,5 +11,5 @@
 8. password hashing with N letters from Nth letter reversed (brute force with buffer limit and slow)
 9. constraint propogation to known connectors and form single connected component
 10. find shortest paths in individual components and A* in coupled components in multiple graphs
-11. trace instructions forward to result and backwards to possible sources with collapse ranges (hoped to store all of part 2 for embarrassingly long)
-12. 
+11. trace instructions forward to result and backwards to possible sources with collapse ranges (hoped to store all of part 2 for embarrassingly long, favorite day tho)
+12. DP on recursive expansion rooms (trick: entrances only at centers regardless of room type)
